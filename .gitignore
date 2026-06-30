@@ -1,0 +1,39 @@
+# Python cache / environments
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Dataset
+data/
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+
+# Training and ablation outputs
+*.log
+ablation_results/
+runs/
+checkpoints/
+
+# Local work and generated inspection files
+work/
+*.inspect.ndjson
+
+# IDE / OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Excel temporary lock files
+~$*.xlsx
+~$*.xls
