@@ -69,7 +69,8 @@ class Logger:
 class Config:
     """配置类：把所有"会变的参数"集中放在一起"""
     # ---- 数据路径 ----
-    DATA_DIR = r"D:\2026_MyFiles\机器学习\26小学期\classfication_car\data"
+    PROJECT_ROOT = Path(__file__).resolve().parents[1]
+    DATA_DIR = str(PROJECT_ROOT / 'data')
     TRAIN_DIR = os.path.join(DATA_DIR, 'train')
     VAL_DIR = os.path.join(DATA_DIR, 'val')
     TRAIN_CSV = os.path.join(DATA_DIR, 'train_labels.csv')
@@ -77,7 +78,7 @@ class Config:
 
     # ---- 模型相关 ----
     NUM_CLASSES = 196    # 196种汽车
-    MODEL_PATH = 'best_model_simple.pth'
+    MODEL_PATH = str(PROJECT_ROOT / 'best_model_simple.pth')
 
     # ---- 训练超参数 ----
     BATCH_SIZE = 64         # 一次喂多少张图。CNN从零训练通常用更大的batch
@@ -111,7 +112,7 @@ def parse_args():
     parser.add_argument('--seed', type=int, default=42, help='随机种子')
     parser.add_argument('--num-workers', type=int, default=0, help='DataLoader worker 数；Windows 受限环境建议 0')
     parser.add_argument('--resume-from', default=cfg.MODEL_PATH, help='所有消融实验共用的初始权重')
-    parser.add_argument('--output-dir', default='ablation_results', help='日志、权重和结果保存目录')
+    parser.add_argument('--output-dir', default='experiments/results', help='日志、权重和结果保存目录')
     return parser.parse_args()
 
 

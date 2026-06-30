@@ -20,6 +20,7 @@ data/
 # Training and ablation outputs
 *.log
 ablation_results/
+experiments/results/
 runs/
 checkpoints/
 
